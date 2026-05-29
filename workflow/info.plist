@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.beaugunderson.alfred-github</string>
+	<key>connections</key>
+	<dict>
+		<key>0B86B188-332C-4FF9-8289-3C712CE3FFC9</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>1DC89F43-7CC3-4580-8231-EA1785CDF113</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>1DC89F43-7CC3-4580-8231-EA1785CDF113</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3544A7BB-41EF-4E85-A7E0-52EEEFF34069</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>DA6CCD48-6367-4F3D-A28D-7C834CFCE338</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>8B0B2696-BAD0-49B0-9D78-EB10EB81AE68</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Beau Gunderson</string>
+	<key>description</key>
+	<string>Fast fuzzy navigation to GitHub repos and their sub-pages</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>GitHub Repo Jump</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>gh</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Searching repos…</string>
+				<key>script</key>
+				<string>./gh-alfred "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>e.g. cmc, cmc pr, caca i</string>
+				<key>title</key>
+				<string>Search GitHub repos</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>0B86B188-332C-4FF9-8289-3C712CE3FFC9</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>browser</key>
+				<string></string>
+				<key>spaces</key>
+				<string></string>
+				<key>url</key>
+				<string>{query}</string>
+				<key>utf8</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.openurl</string>
+			<key>uid</key>
+			<string>3544A7BB-41EF-4E85-A7E0-52EEEFF34069</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>script</key>
+				<string>./gh-alfred record "$gh_repo" &amp;
+echo -n "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>1DC89F43-7CC3-4580-8231-EA1785CDF113</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>2</integer>
+				<key>keyword</key>
+				<string>gh-refresh</string>
+				<key>subtext</key>
+				<string>Re-fetch all accessible GitHub repos</string>
+				<key>text</key>
+				<string>Refresh GitHub repo cache</string>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>DA6CCD48-6367-4F3D-A28D-7C834CFCE338</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>script</key>
+				<string>./gh-alfred refresh</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>8B0B2696-BAD0-49B0-9D78-EB10EB81AE68</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>GitHub Repo Jump
+
+Type `gh` then a fuzzy query to find a repo. Examples:
+  gh cmc           → canvas-medical/canvas
+  gh cmc pr        → canvas-medical/canvas pull requests
+  gh caca i        → canvas-medical/canvas issues
+  gh chyp a        → canvas-medical/canvas-hyperscribe actions
+
+Sub-page suffixes: pr/pulls, i/issues, a/actions, rel/releases.
+
+Modifier keys on any result:
+  ⌘  Pull Requests
+  ⌥  Issues
+  ⌃  Actions
+  ⇧  Releases
+
+Type `gh-refresh` to manually refresh the cache.
+
+Authentication uses your `gh` CLI session.</string>
+	<key>uidata</key>
+	<dict>
+		<key>0B86B188-332C-4FF9-8289-3C712CE3FFC9</key>
+		<dict>
+			<key>xpos</key>
+			<real>40</real>
+			<key>ypos</key>
+			<real>40</real>
+		</dict>
+		<key>1DC89F43-7CC3-4580-8231-EA1785CDF113</key>
+		<dict>
+			<key>xpos</key>
+			<real>320</real>
+			<key>ypos</key>
+			<real>40</real>
+		</dict>
+		<key>3544A7BB-41EF-4E85-A7E0-52EEEFF34069</key>
+		<dict>
+			<key>xpos</key>
+			<real>600</real>
+			<key>ypos</key>
+			<real>40</real>
+		</dict>
+		<key>DA6CCD48-6367-4F3D-A28D-7C834CFCE338</key>
+		<dict>
+			<key>xpos</key>
+			<real>40</real>
+			<key>ypos</key>
+			<real>180</real>
+		</dict>
+		<key>8B0B2696-BAD0-49B0-9D78-EB10EB81AE68</key>
+		<dict>
+			<key>xpos</key>
+			<real>320</real>
+			<key>ypos</key>
+			<real>180</real>
+		</dict>
+	</dict>
+	<key>version</key>
+	<string>0.1.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/beaugunderson/alfred-github</string>
+</dict>
+</plist>
